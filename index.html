@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPS Photo Stamp</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">GPS</span>
+        <h1>GPS Photo Stamp</h1>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Ready</div>
+    </header>
+
+    <main class="workspace">
+      <section class="controls" aria-label="Stamp controls">
+        <div class="field">
+          <label for="photoInput">Photo</label>
+          <input id="photoInput" type="file" accept="image/*">
+        </div>
+
+        <div class="camera-box">
+          <video id="cameraPreview" playsinline muted hidden></video>
+          <div class="button-row">
+            <button id="cameraButton" type="button" class="command-button" title="Open camera">
+              <i data-lucide="camera"></i>
+              <span>Camera</span>
+            </button>
+            <button id="captureButton" type="button" class="primary-button" title="Capture photo" disabled>
+              <i data-lucide="scan-line"></i>
+              <span>Capture</span>
+            </button>
+            <button id="stopCameraButton" type="button" class="icon-only" title="Stop camera" aria-label="Stop camera" disabled>
+              <i data-lucide="video-off"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="locateButton" type="button" class="command-button" title="Use current location">
+            <i data-lucide="crosshair"></i>
+            <span>Locate</span>
+          </button>
+          <button id="addressButton" type="button" class="command-button" title="Find address from GPS">
+            <i data-lucide="map-pinned"></i>
+            <span>Address</span>
+          </button>
+        </div>
+        <p id="locationHint" class="location-hint" hidden>
+          Your browser will ask for location access. If it was blocked, open the site settings icon near the address bar, allow Location, then press Locate again.
+        </p>
+        <div id="permissionPanel" class="permission-panel" hidden>
+          <div class="permission-heading">
+            <i data-lucide="shield-check"></i>
+            <div>
+              <strong>Allow location access</strong>
+              <span id="permissionBrowser">Use your browser site settings.</span>
+            </div>
+          </div>
+          <ol id="permissionSteps" class="permission-steps"></ol>
+          <div class="permission-actions">
+            <button id="retryPermissionButton" type="button" class="command-button" title="Ask for location again">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Try again</span>
+            </button>
+            <button id="openSettingsButton" type="button" class="command-button" title="Open browser location settings">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </button>
+            <button id="copyUrlButton" type="button" class="icon-only" title="Copy app URL" aria-label="Copy app URL">
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-grid two">
+          <div class="field">
+            <label for="latInput">Latitude</label>
+            <input id="latInput" type="number" inputmode="decimal" step="any" placeholder="40.7128">
+          </div>
+          <div class="field">
+            <label for="lngInput">Longitude</label>
+            <input id="lngInput" type="number" inputmode="decimal" step="any" placeholder="-74.0060">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="placeInput">Place</label>
+          <input id="placeInput" type="text" maxlength="160" placeholder="Location name or address">
+        </div>
+
+        <div class="field">
+          <label for="dateTimeInput">Date &amp; time</label>
+          <input id="dateTimeInput" type="datetime-local">
+        </div>
+
+        <div class="field-grid two">
+          <div class="field">
+            <label for="styleSelect">Style</label>
+            <select id="styleSelect">
+              <option value="classic">Classic</option>
+              <option value="light">Light</option>
+              <option value="field">Field</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="positionSelect">Position</label>
+            <select id="positionSelect">
+              <option value="bottom">Bottom</option>
+              <option value="top">Top</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="zoomInput">Map zoom</label>
+          <input id="zoomInput" type="range" min="12" max="18" step="1" value="15">
+        </div>
+
+        <div class="toggles" aria-label="Stamp options">
+          <label class="toggle">
+            <input id="mapToggle" type="checkbox" checked>
+            <span>Map</span>
+          </label>
+          <label class="toggle">
+            <input id="coordsToggle" type="checkbox" checked>
+            <span>Coordinates</span>
+          </label>
+          <label class="toggle">
+            <input id="accuracyToggle" type="checkbox" checked>
+            <span>Accuracy</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="preview" aria-label="Photo preview">
+        <div id="canvasShell" class="canvas-shell">
+          <canvas id="previewCanvas" width="1600" height="1000"></canvas>
+        </div>
+
+        <div class="output-bar">
+          <button id="saveButton" type="button" class="primary-button" title="Save image">
+            <i data-lucide="save"></i>
+            <span>Save</span>
+          </button>
+          <button id="downloadButton" type="button" class="command-button" title="Download image">
+            <i data-lucide="download"></i>
+            <span>Download</span>
+          </button>
+          <button id="resetButton" type="button" class="icon-only" title="Clear photo" aria-label="Clear photo">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
